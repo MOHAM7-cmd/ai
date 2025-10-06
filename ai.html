@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI</title>
+    <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+  <div class="container">
+    <!--title-->
+    <h2 class="shiny-text">AI Images Genertor</h2>
+    <!--outputs of images-->
+    <div class="images">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <!--input or prompt-->
+    <div class="prompt">
+        <input id="inp" type="text">
+        <button onclick="getImg()">Generate</button>
+    </div>
+
+  </div>
+
+  <video autoplay muted loop id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+    متصفحك لا يدعم الفيديو
+  </video>
+
+
+  <script src="ai.js"></script>
+</body>
+</html>

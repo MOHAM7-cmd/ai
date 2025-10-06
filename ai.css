@@ -1,0 +1,124 @@
+*{
+    padding: 0;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+#bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover; /* يخلي الفيديو يغطي بدون تمدد غريب */
+  z-index: -1; /* يخلي الفيديو خلف المحتوى */
+}
+
+/* الطبقة الشفافة */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(29, 29, 29, 0.7); /* لون غامق شفاف */
+  z-index: -1;
+}
+
+.container{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.shiny-text {
+  position: relative;
+  font-size: 40px;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* اللمعة المتحركة */
+.shiny-text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shine 5s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+.prompt{
+    background-color: #292c31;
+    padding: 5px;
+    width: 620px;
+    border: 3px solid #36383d;
+    border-radius: 10px;
+}
+
+input,button{
+    padding: 10px;
+    border: none;
+    font-size: 20px;
+}
+
+input{
+    background-color: #292c31;
+    width: 75%;
+    outline: none;
+    color: #fff;
+}
+
+button{
+    background-color: #292c31;
+    color: #fff;
+    transition: all;
+}
+
+button:hover{
+cursor: pointer;
+background-color: #45464a;
+border-radius: 4px;
+transform: scale(1.05);
+transition: 0.3s;
+}
+
+.images{
+    display: grid;
+    grid-template-columns:repeat(3,1fr) ;
+    gap: 10px;
+}
+
+.images div{
+ width: 200px;
+ height: 200px;
+ background-color: #292c31;
+ border-radius: 10px;
+ border: 3px solid #36383d;
+}
+
+.images div:hover{
+    transform: scale(1.05);
+}
+
+.images div img{
+    width: 100%;
+}
